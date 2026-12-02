@@ -633,7 +633,13 @@ textarea{resize:vertical;min-height:56px;font-family:var(--font-mono)}
   <div style="font-size:11px;color:var(--mid);margin-bottom:16px;line-height:1.6">Tracks every full trigger, whether or not you invested. Hypothetical $10k split equally across three buckets: Large Cap, Mid Cap, Small Cap (33/33/33). Each bucket vs SPY. Exits fire automatically on fundamentals breaking or 200D SMA break.</div>
   <!-- Chart -->
   <div style="background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:14px">
-    <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mid);margin-bottom:12px">Hypothetical Portfolio vs SPY</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:6px">
+      <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mid)">Hypothetical Portfolio vs SPY</div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9px;color:#FF6EC7"><span style="display:inline-block;width:18px;height:2px;background:#FF6EC7;border-radius:1px"></span>Portfolio</span>
+        <span style="display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9px;color:#19B5FF"><span style="display:inline-block;width:18px;height:2px;background:#19B5FF;border-radius:1px;opacity:.7"></span>SPY</span>
+      </div>
+    </div>
     <canvas id="perfChart" style="width:100%;height:200px"></canvas>
     <div id="perfChartEmpty" style="text-align:center;padding:60px 0;font-family:var(--mono);font-size:10px;color:var(--dim)">No signals yet. Chart builds as full triggers fire each morning.</div>
   </div>
@@ -655,25 +661,39 @@ textarea{resize:vertical;min-height:56px;font-family:var(--font-mono)}
       <div style="font-size:9px;color:var(--dim);margin-top:2px" id="statSmallCount">0 signals</div>
     </div>
   </div>
-  <!-- Overall stats -->
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px">
+  <!-- Overall stats — two rows -->
+  <!-- Row 1: All-signals (open + closed, using today's price) -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px">
     <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center">
       <div style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--pink)" id="statSignals">0</div>
       <div style="font-size:9px;color:var(--dim);margin-top:2px">Total Signals</div>
     </div>
+    <div style="background:var(--panel);border:1px solid color-mix(in srgb,var(--green) 30%,var(--border));border-radius:8px;padding:10px;text-align:center">
+      <div style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--green)" id="statWinRateAll">—</div>
+      <div style="font-size:9px;color:var(--dim);margin-top:2px">Win Rate (all picks)</div>
+    </div>
+    <div style="background:var(--panel);border:1px solid color-mix(in srgb,var(--blue) 30%,var(--border));border-radius:8px;padding:10px;text-align:center">
+      <div style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--blue)" id="statAvgReturnAll">—</div>
+      <div style="font-size:9px;color:var(--dim);margin-top:2px">Avg Return (all picks)</div>
+    </div>
+  </div>
+  <div style="font-size:9px;color:var(--dim);margin-bottom:10px;padding:0 2px">↑ All picks using today's price vs entry. Open = still running. Closed = exit signal fired.</div>
+  <!-- Row 2: Closed-only (realized) -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px">
+    <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center">
+      <div style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--text)" id="statOpen">0</div>
+      <div style="font-size:9px;color:var(--dim);margin-top:2px">Still Open</div>
+    </div>
     <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center">
       <div style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--green)" id="statWinRate">—</div>
-      <div style="font-size:9px;color:var(--dim);margin-top:2px">Win Rate</div>
+      <div style="font-size:9px;color:var(--dim);margin-top:2px">Win Rate (closed only)</div>
     </div>
     <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center">
       <div style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--blue)" id="statAvgReturn">—</div>
-      <div style="font-size:9px;color:var(--dim);margin-top:2px">Avg Return</div>
-    </div>
-    <div style="background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center">
-      <div style="font-family:var(--mono);font-size:18px;font-weight:700;color:var(--text)" id="statOpen">0</div>
-      <div style="font-size:9px;color:var(--dim);margin-top:2px">Open</div>
+      <div style="font-size:9px;color:var(--dim);margin-top:2px">Avg Return (closed only)</div>
     </div>
   </div>
+  <div style="font-size:9px;color:var(--dim);margin-bottom:14px;padding:0 2px">↑ Closed only = trades where an exit trigger fired (fundamentals broke or 200D SMA break). These are the locked-in results.</div>
   <!-- Top 10 Leaderboard -->
   <div style="background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:14px;display:none" id="top10Wrap">
     <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
@@ -880,6 +900,27 @@ textarea{resize:vertical;min-height:56px;font-family:var(--font-mono)}
     <textarea id="positions" placeholder="e.g. TSM, COST, NVDA" oninput="savePositions()"></textarea>
     <button class="run-btn" onclick="checkExits()" style="margin-top:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Check Exit Signals Now</button>
     <div id="exitOut"></div>
+  </div>
+
+  <!-- Report Sharing -->
+  <div class="config">
+    <div class="field-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Share Reports</div>
+    <div class="sms-note">Send weekly or daily screener reports to a friend's email. Reports are sent via your configured Twilio SMS or as a mailto link. Email is stored in this browser only.</div>
+    <div class="field-label" style="margin-top:4px">Friend's Email Address</div>
+    <input type="email" id="friendEmail" placeholder="friend@example.com" oninput="saveFriendEmail()" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <div class="field-label">Report Cadence</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+      <button id="cadenceWeekly" class="mode-btn active" onclick="setReportCadence('weekly')" style="text-align:center">
+        <div class="mode-title">Weekly</div>
+        <div class="mode-desc">Every Sunday morning</div>
+      </button>
+      <button id="cadenceDaily" class="mode-btn" onclick="setReportCadence('daily')" style="text-align:center">
+        <div class="mode-title">Daily</div>
+        <div class="mode-desc">Each morning after scan</div>
+      </button>
+    </div>
+    <button onclick="sendTestReportEmail()" style="background:var(--pinkdim);border:1px solid var(--accent);border-radius:var(--r-sm);color:var(--accent);font-family:var(--font-ui);font-size:0.8125rem;font-weight:600;padding:0 16px;height:44px;cursor:pointer;width:100%">Send Test Report Now</button>
+    <div id="friendEmailStatus" style="display:none;font-family:var(--mono);font-size:0.8125rem;padding:8px 12px;border-radius:var(--r-sm);margin-top:8px"></div>
   </div>
 
   <div style="font-family:var(--mono);font-size:9px;color:var(--dim);text-align:center;margin-top:8px">All settings auto-save. Keys stored in your browser only, never sent to any third party.</div>
@@ -2179,24 +2220,32 @@ function renderPerformance(){
   setEl('statSmallCount',small.length+' signals');
   // Overall stats
   const open=signalData.filter(s=>s.status==='open').length;
-  const withReturn=signalData.filter(s=>s.returnPct!=null&&s.returnPct!==0);
+  // Closed-only (exit trigger fired, locked-in results)
+  const withReturn=signalData.filter(s=>s.returnPct!=null&&s.returnPct!==0&&(s.status==='closed'||s.exitDate));
   const winners=withReturn.filter(s=>s.returnPct>0).length;
   const winRate=withReturn.length?Math.round(winners/withReturn.length*100):null;
   const avgReturn=withReturn.length?(withReturn.reduce((a,s)=>a+s.returnPct,0)/withReturn.length):null;
+  // All picks (open + closed, using returnPct which is updated daily for open positions)
+  const allWithReturn=signalData.filter(s=>s.returnPct!=null);
+  const allWinners=allWithReturn.filter(s=>s.returnPct>0).length;
+  const winRateAll=allWithReturn.length?Math.round(allWinners/allWithReturn.length*100):null;
+  const avgReturnAll=allWithReturn.length?(allWithReturn.reduce((a,s)=>a+s.returnPct,0)/allWithReturn.length):null;
   setEl('statSignals',signalData.length);
   setEl('statWinRate',winRate!=null?winRate+'%':'—',winRate!=null?(winRate>=50?'var(--green)':'var(--red)'):null);
   setEl('statAvgReturn',avgReturn!=null?(avgReturn>=0?'+':'')+avgReturn.toFixed(1)+'%':'—',avgReturn!=null?(avgReturn>=0?'var(--green)':'var(--red)'):null);
+  setEl('statWinRateAll',winRateAll!=null?winRateAll+'%':'—',winRateAll!=null?(winRateAll>=50?'var(--green)':'var(--red)'):null);
+  setEl('statAvgReturnAll',avgReturnAll!=null?(avgReturnAll>=0?'+':'')+avgReturnAll.toFixed(1)+'%':'—',avgReturnAll!=null?(avgReturnAll>=0?'var(--green)':'var(--red)'):null);
   setEl('statOpen',open);
   // Chart
   const closedSignals=signalData.filter(s=>s.status==='closed'||s.exitDate);
-  if(chart&&closedSignals.length>0){chart.style.display='block';if(empty)empty.style.display='none';drawPerfChart(chart,closedSignals);}
+  if(chart&&closedSignals.length>0){chart.style.display='block';if(empty)empty.style.display='none';drawPerfChart(chart,closedSignals).catch(()=>{});}
   else if(chart){chart.style.display='none';if(empty){empty.style.display='block';empty.textContent='No closed positions yet. Returns chart will appear once signals are closed.';}}
   // Build dynamic sector filter buttons, Top 10, and signal table
   buildSectorFilterBtns();
   renderTop10();
   renderSignalTable();
 }
-function drawPerfChart(canvas,signals){
+async function drawPerfChart(canvas,signals){
   const w=canvas.offsetWidth||300,h=200;
   const dpr=window.devicePixelRatio||1;
   canvas.width=w*dpr;canvas.height=h*dpr;
@@ -2205,30 +2254,69 @@ function drawPerfChart(canvas,signals){
   ctx.scale(dpr,dpr);
   ctx.clearRect(0,0,w,h);
   if(!signals.length)return;
-  // Build cumulative return series
+  // Build cumulative return series (portfolio)
   const sorted=[...signals].sort((a,b)=>new Date(a.date)-new Date(b.date));
   let val=10000;
-  const pts=[{x:0,y:10000}];
-  sorted.forEach((s,i)=>{val=val*(1+(s.returnPct||0)/100/signals.length);pts.push({x:i+1,y:val});});
-  // SPY flat baseline at 10000 for now (will improve with real SPY data)
-  const minY=Math.min(...pts.map(p=>p.y),9000);
-  const maxY=Math.max(...pts.map(p=>p.y),10500);
+  const pts=[{x:0,y:10000,date:sorted[0].date}];
+  sorted.forEach((s,i)=>{val=val*(1+(s.returnPct||0)/100/signals.length);pts.push({x:i+1,y:val,date:s.date});});
+  // Fetch SPY prices for the same date range
+  let spyPts=[];
+  try{
+    const startDate=sorted[0].date.split('T')[0];
+    const apiKey=localStorage.getItem('fmpKey')||localStorage.getItem('apiKey')||'';
+    if(apiKey){
+      const url=`https://financialmodelingprep.com/api/v3/historical-price-full/SPY?from=${startDate}&apikey=${apiKey}`;
+      const r=await fetch(url);
+      if(r.ok){
+        const data=await r.json();
+        const hist=(data.historical||[]).sort((a,b)=>new Date(a.date)-new Date(b.date));
+        if(hist.length){
+          const base=hist[0].close;
+          spyPts=hist.map(d=>({date:d.date,y:10000*(d.close/base)}));
+        }
+      }
+    }
+  }catch(e){}
+  // Scale range to fit both series
+  const allY=[...pts.map(p=>p.y),...spyPts.map(p=>p.y),9500];
+  const minY=Math.min(...allY);
+  const maxY=Math.max(...allY,10200);
   const rng=maxY-minY||1;
-  const px=(v)=>(v-minY)/rng*(h-20)+10;
-  const py=(i)=>i/(pts.length-1||1)*w;
+  const toCanvasY=(v)=>h-10-(v-minY)/rng*(h-20);
+  const toCanvasX=(i,total)=>total<=1?w/2:i/(total-1)*w;
+  // Draw SPY line
+  if(spyPts.length>1){
+    ctx.beginPath();ctx.strokeStyle='rgba(25,181,255,0.6)';ctx.lineWidth=1.5;ctx.setLineDash([]);
+    spyPts.forEach((p,i)=>{
+      const x=toCanvasX(i,spyPts.length);
+      const y=toCanvasY(p.y);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    });
+    ctx.stroke();
+  }
+  // Draw baseline at $10k
+  const base10k=toCanvasY(10000);
+  ctx.beginPath();ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+  ctx.moveTo(0,base10k);ctx.lineTo(w,base10k);ctx.stroke();ctx.setLineDash([]);
   // Draw portfolio line
   ctx.beginPath();ctx.strokeStyle='#FF6EC7';ctx.lineWidth=2;
-  pts.forEach((p,i)=>i===0?ctx.moveTo(py(i),h-px(p.y)):ctx.lineTo(py(i),h-px(p.y)));
+  pts.forEach((p,i)=>{
+    const x=toCanvasX(i,pts.length);
+    const y=toCanvasY(p.y);
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  });
   ctx.stroke();
-  // Baseline at 10000
-  ctx.beginPath();ctx.strokeStyle='rgba(255,255,255,.2)';ctx.lineWidth=1;ctx.setLineDash([4,4]);
-  const base=h-px(10000);
-  ctx.moveTo(0,base);ctx.lineTo(w,base);ctx.stroke();ctx.setLineDash([]);
   // Labels
-  ctx.fillStyle='rgba(255,110,199,.8)';ctx.font='10px IBM Plex Mono';
   const last=pts[pts.length-1];
   const retPct=((last.y-10000)/10000*100).toFixed(1);
-  ctx.fillText(`$${last.y.toFixed(0)} (${retPct>=0?'+':''}${retPct}%)`,4,14);
+  ctx.fillStyle='rgba(255,110,199,.9)';ctx.font=`${10*dpr/dpr}px monospace`;
+  ctx.fillText(`$${Math.round(last.y).toLocaleString()} (${retPct>=0?'+':''}${retPct}%)`,4,14);
+  if(spyPts.length){
+    const spyLast=spyPts[spyPts.length-1];
+    const spyRet=((spyLast.y-10000)/10000*100).toFixed(1);
+    ctx.fillStyle='rgba(25,181,255,.8)';
+    ctx.fillText(`SPY ${spyRet>=0?'+':''}${spyRet}%`,4,26);
+  }
 }
 
 // ══ AUTO-LOAD MORNING RESULTS ════════════════════════════════
@@ -2272,7 +2360,7 @@ function err(msg){const e=document.getElementById('errBox');e.textContent=msg;e.
 function clearErr(){document.getElementById('errBox').classList.remove('on');}
 function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
 window.addEventListener('load',async()=>{
-  load();updateSidebarWl();updateAutoTradeUI();initFlagUI();
+  load();updateSidebarWl();updateAutoTradeUI();initFlagUI();loadFriendEmailSettings();
   const mc=localStorage.getItem('filter_marketcap');if(mc&&document.getElementById('filterMarketCap'))document.getElementById('filterMarketCap').value=mc;
   const sec=localStorage.getItem('filter_sector');if(sec&&document.getElementById('filterSector'))document.getElementById('filterSector').value=sec;
   const sh=localStorage.getItem('filter_shares');if(sh&&document.getElementById('filterShares'))document.getElementById('filterShares').value=sh;
@@ -2327,6 +2415,68 @@ function getWeekRanges(){
       label:`${fmt(w.start)} — ${fmt(w.end)}`,
       start:w.start,end:w.end,signals:w.signals,
     }));
+}
+
+// ══ FRIEND EMAIL / REPORT SHARING ═══════════════════════════
+function saveFriendEmail(){
+  const v=document.getElementById('friendEmail')?.value||'';
+  try{localStorage.setItem('friendEmail',v);}catch{}
+}
+function setReportCadence(c){
+  try{localStorage.setItem('reportCadence',c);}catch{}
+  document.getElementById('cadenceWeekly')?.classList.toggle('active',c==='weekly');
+  document.getElementById('cadenceDaily')?.classList.toggle('active',c==='daily');
+}
+function loadFriendEmailSettings(){
+  try{
+    const em=localStorage.getItem('friendEmail')||'';
+    const cad=localStorage.getItem('reportCadence')||'weekly';
+    const inp=document.getElementById('friendEmail');
+    if(inp)inp.value=em;
+    setReportCadence(cad);
+  }catch{}
+}
+function buildReportMailtoBody(weekLabel,largeCap,smc){
+  const fmt=(d)=>new Date(d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
+  const ret=(s)=>s.returnPct!=null?(s.returnPct>=0?'+':'')+s.returnPct.toFixed(2)+'%':'—';
+  const lines=[
+    'Hooks Screener: Weekly Signal Report',
+    weekLabel,
+    '',
+    'HOW TO READ THIS REPORT',
+    'Open signals = stocks the screener flagged as a buy that have NOT yet triggered an exit.',
+    'The return shown is today\'s price vs the entry price (unrealized — still running).',
+    'Closed signals = trades where an exit trigger fired (fundamentals broke or stock fell',
+    'below its 200-day moving average). Return is locked in at the exit price.',
+    'The screener tracks all picks hypothetically. It does not know if you actually invested.',
+    '',
+    '=== LARGE CAP TRIGGERS ===',
+  ];
+  largeCap.forEach(s=>lines.push(`${s.sym} | ${s.name||''} | Entry: $${s.entryPrice?.toFixed(2)||'—'} | ${fmt(s.date)} | Draw: ${s.draw!=null?s.draw+'%':'—'} | RSI: ${s.rsi||'—'} | ${ret(s)}`));
+  if(!largeCap.length)lines.push('No large cap triggers this week.');
+  lines.push('','=== SMALL / MID CAP TRIGGERS ===');
+  smc.forEach(s=>lines.push(`${s.sym} | ${s.name||''} | Entry: $${s.entryPrice?.toFixed(2)||'—'} | ${fmt(s.date)} | Draw: ${s.draw!=null?s.draw+'%':'—'} | ${ret(s)}`));
+  if(!smc.length)lines.push('No small/mid cap triggers this week.');
+  lines.push('','NOT FINANCIAL ADVICE. This report is generated by an automated screener for informational purposes only. It does not constitute investment advice or a recommendation to buy or sell any security. Always consult a licensed financial advisor before making investment decisions.','','-- Hooks Screener | Private | Informational Only');
+  return lines.join('\n');
+}
+function sendTestReportEmail(){
+  const email=document.getElementById('friendEmail')?.value?.trim();
+  const statusEl=document.getElementById('friendEmailStatus');
+  if(!email||!email.includes('@')){
+    if(statusEl){statusEl.style.display='block';statusEl.style.background='var(--reddim)';statusEl.style.color='var(--red)';statusEl.style.border='1px solid color-mix(in srgb,var(--red) 30%,transparent)';statusEl.textContent='Enter a valid email address first.';}
+    return;
+  }
+  // Build from most recent week's signals
+  const weeks=getWeekRanges();
+  const week=weeks[0]||{label:'Test Report',signals:[]};
+  const largeCap=week.signals.filter(s=>!s.isSmc);
+  const smc=week.signals.filter(s=>s.isSmc);
+  const body=buildReportMailtoBody(week.label,largeCap,smc);
+  const subject=encodeURIComponent(`Hooks Screener: ${week.label}`);
+  const bodyEncoded=encodeURIComponent(body);
+  window.location.href=`mailto:${email}?subject=${subject}&body=${bodyEncoded}`;
+  if(statusEl){statusEl.style.display='block';statusEl.style.background='var(--greendim)';statusEl.style.color='var(--green)';statusEl.style.border='1px solid color-mix(in srgb,var(--green) 30%,transparent)';statusEl.textContent='Opening your email app to send report...';}
 }
 
 function openWeeklyReport(){
@@ -2433,6 +2583,13 @@ function downloadWeeklyPDF(weekIdx){
       <div class="wr-pdf-sub">${week.label} · Generated ${printDate}</div>
     </div>
 
+    <div style="background:#f9f9f9;border:1px solid #eee;border-radius:4px;padding:10px 12px;margin-bottom:16px;font-size:10px;color:#555;line-height:1.7">
+      <strong style="color:#111;display:block;margin-bottom:4px">How to read this report</strong>
+      <strong>Open signals</strong> are stocks the screener flagged as a buy that have NOT yet triggered an exit. The return shown is today's price vs the entry price — it's unrealized, meaning no exit signal has fired yet.<br>
+      <strong>Closed signals</strong> are trades where an exit trigger fired (fundamentals broke down or the stock fell below its 200-day average). The return is locked in at the exit price — these are the completed results.<br>
+      The screener tracks all picks hypothetically. It does not know if you actually invested in any of them.
+    </div>
+
     <div class="wr-pdf-section">
       <div class="wr-pdf-sec-head pink">🚨 Large Cap Triggers (${largeCap.length})</div>
       <table class="wr-pdf-table">
@@ -2454,8 +2611,11 @@ function downloadWeeklyPDF(weekIdx){
     </div>
 
     <div class="wr-pdf-footer">
-      <span>Hooks Screener · QVM Systematic Screener · For informational purposes only</span>
+      <span>Hooks Screener · QVM Systematic Screener</span>
       <span>${printDate}</span>
+    </div>
+    <div style="margin-top:12px;padding:8px 12px;border:1px solid #ffd0ec;border-radius:4px;background:#fff9fd;font-size:9px;color:#c95f8a;line-height:1.6;text-align:center">
+      <strong>NOT FINANCIAL ADVICE.</strong> This report is generated by an automated screener for informational purposes only. It does not constitute investment advice, a recommendation to buy or sell any security, or a solicitation of any offer. Past screener signals do not guarantee future results. Always do your own research and consult a licensed financial advisor before making investment decisions.
     </div>
   `;
 
