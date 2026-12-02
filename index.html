@@ -2444,11 +2444,11 @@ function buildReportMailtoBody(weekLabel,largeCap,smc){
     weekLabel,
     '',
     'HOW TO READ THIS REPORT',
-    'Open signals = stocks the screener flagged as a buy that have NOT yet triggered an exit.',
-    'The return shown is today\'s price vs the entry price (unrealized — still running).',
-    'Closed signals = trades where an exit trigger fired (fundamentals broke or stock fell',
-    'below its 200-day moving average). Return is locked in at the exit price.',
-    'The screener tracks all picks hypothetically. It does not know if you actually invested.',
+    'Open = stocks that were hypothetically bought and have not been sold yet because they',
+    'have not failed any of the screener\'s thresholds. Return shown is today\'s price vs entry.',
+    'Closed = stocks that were hypothetically bought and then sold because they eventually',
+    'failed one of the screener\'s thresholds. Return is locked in at the point they were sold.',
+    'Note: the screener tracks all of this hypothetically. It does not know if you actually bought anything.',
     '',
     '=== LARGE CAP TRIGGERS ===',
   ];
@@ -2585,9 +2585,9 @@ function downloadWeeklyPDF(weekIdx){
 
     <div style="background:#f9f9f9;border:1px solid #eee;border-radius:4px;padding:10px 12px;margin-bottom:16px;font-size:10px;color:#555;line-height:1.7">
       <strong style="color:#111;display:block;margin-bottom:4px">How to read this report</strong>
-      <strong>Open signals</strong> are stocks the screener flagged as a buy that have NOT yet triggered an exit. The return shown is today's price vs the entry price — it's unrealized, meaning no exit signal has fired yet.<br>
-      <strong>Closed signals</strong> are trades where an exit trigger fired (fundamentals broke down or the stock fell below its 200-day average). The return is locked in at the exit price — these are the completed results.<br>
-      The screener tracks all picks hypothetically. It does not know if you actually invested in any of them.
+      <strong>Open</strong> = stocks that were hypothetically bought and have not been sold yet because they haven't failed any of the screener's thresholds. Return shown is today's price vs entry price.<br>
+      <strong>Closed</strong> = stocks that were hypothetically bought and then sold because they eventually failed one of the screener's thresholds. Return is locked in at the point they were sold.<br>
+      Note: the screener tracks all of this hypothetically. It does not know if you actually bought anything.
     </div>
 
     <div class="wr-pdf-section">
